@@ -98,10 +98,10 @@ function StoriesSection({ inView }: { inView: boolean }) {
               animate={{ rotate: [0, 10, -10, 0] }}
               transition={{ duration: 3, repeat: Infinity }}
             >
+            </motion.div>
               <span className="text-gold font-cairo font-bold text-2xl">
                 ماهو التوصيف الوظيفي للسبحه{" "}
               </span>
-            </motion.div>
           
           </motion.div>
 

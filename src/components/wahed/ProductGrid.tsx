@@ -348,14 +348,15 @@ export default function ProductGrid() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="flex justify-center mt-16"
           >
-            <motion.button
+            <motion.a
+              href="/#products"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="group flex items-center gap-3 px-8 py-4 rounded-full bg-transparent border-2 border-[#D4AF37]/50 text-[#D4AF37] font-cairo font-bold text-lg hover:bg-[#D4AF37] hover:text-[#0a0a0a] transition-all duration-300 shadow-lg hover:shadow-[#D4AF37]/30"
             >
-              <span>عرض المزيد</span>
+              <span>عرض الكل</span>
               <ChevronLeft className="w-5 h-5 transition-transform duration-300 group-hover:-translate-x-1" />
-            </motion.button>
+            </motion.a>
           </motion.div>
         )}
       </div>

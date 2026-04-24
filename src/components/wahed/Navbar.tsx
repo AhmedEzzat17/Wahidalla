@@ -8,10 +8,11 @@ import SearchOverlay from "./SearchOverlay";
 import LoginModal from "./LoginModal";
 
 const navLinks = [
-  { label: "الواجهة", href: "/#hero" },
-  { label: "فلسفتنا", href: "/#heritage" },
+  { label: "الرئيسية", href: "/#hero" },
+  { label: "فلسفتنا", href: "/#philosophy" },
   { label: "جواهر الحرفة", href: "/#products" },
-  { label: "المعرض ", href: "/#videos" },
+  { label: "المعرض", href: "/#videos" },
+  { label: "آراء العملاء", href: "/#testimonials" },
 ];
 
 export default function Navbar() {

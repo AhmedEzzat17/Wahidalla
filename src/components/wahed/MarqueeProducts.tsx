@@ -139,8 +139,6 @@ const bestProducts: Product[] = [
   },
 ];
 
-
-
 function ProductCard({ product }: { product: Product }) {
   const [isHovered, setIsHovered] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
@@ -287,7 +285,7 @@ function ProductCard({ product }: { product: Product }) {
               id={`marquee-add-to-cart-${product.id}`}
             >
               <ShoppingBag className="w-4 h-4" />
-             ضف لمقتنياتك
+              ضف لمقتنياتك
             </motion.button>
           </div>
         </div>

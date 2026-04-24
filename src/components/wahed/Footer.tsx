@@ -43,18 +43,21 @@ export default function Footer() {
               روابط سريعة
             </h3>
             <ul className="space-y-2">
-              {["الرئيسية", "المقتنيات", "الفيديوهات", "تواصل معنا"].map(
-                (link) => (
-                  <li key={link}>
-                    <a
-                      href={`/${link === "الرئيسية" ? "#hero" : link === "المقتنيات" ? "#products" : link === "الفيديوهات" ? "#videos" : "#contact"}`}
-                      className="text-pearl-muted text-sm font-cairo hover:text-gold transition-colors"
-                    >
-                      {link}
-                    </a>
-                  </li>
-                ),
-              )}
+              {[
+                { label: "الرئيسية", href: "/#hero" },
+                { label: "المقتنيات", href: "/#products" },
+                { label: "الفيديوهات", href: "/#videos" },
+                { label: "تواصل معنا", href: "/#contact" },
+              ].map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    className="text-pearl-muted text-sm font-cairo hover:text-gold transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

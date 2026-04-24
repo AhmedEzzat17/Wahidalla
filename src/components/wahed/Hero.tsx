@@ -101,11 +101,11 @@ export default function Hero() {
           <motion.span
             className="text-yellow-400 drop-shadow-[0_0_30px_rgba(255,215,0,0.5)]"
             animate={{
-              textShadow: [
-                "0 0 30px rgba(255,215,0,0.3)",
-                "0 0 50px rgba(255,215,0,0.6)",
-                "0 0 30px rgba(255,215,0,0.3)",
-              ],
+              // textShadow: [
+              //   "0 0 30px rgba(255,215,0,0.3)",
+              //   "0 0 50px rgba(255,215,0,0.6)",
+              //   "0 0 30px rgba(255,215,0,0.3)",
+              // ],
             }}
             transition={{ duration: 2, repeat: Infinity }}
           >
@@ -115,11 +115,11 @@ export default function Hero() {
           <motion.span
             className="text-yellow-300 drop-shadow-[0_0_20px_rgba(255,235,59,0.4)]"
             animate={{
-              textShadow: [
-                "0 0 20px rgba(255,235,59,0.3)",
-                "0 0 40px rgba(255,235,59,0.5)",
-                "0 0 20px rgba(255,235,59,0.3)",
-              ],
+              // textShadow: [
+              //   "0 0 20px rgba(255,235,59,0.3)",
+              //   "0 0 40px rgba(255,235,59,0.5)",
+              //   "0 0 20px rgba(255,235,59,0.3)",
+              // ],
             }}
             transition={{ duration: 2.5, repeat: Infinity, delay: 0.5 }}
           >
@@ -195,7 +195,7 @@ export default function Hero() {
       </div>
 
       {/* Enhanced Scroll Indicator */}
-      <motion.div
+      {/* <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2, duration: 1 }}
@@ -222,7 +222,7 @@ export default function Hero() {
             <ChevronDown className="w-5 h-5 text-gold/50" />
           </motion.div>
         </motion.div>
-      </motion.div>
+      </motion.div> */}
 
       {/* CSS for shimmer animation */}
       <style>{`
