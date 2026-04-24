@@ -9,7 +9,7 @@ interface VideoItem {
   thumbnail: string;
   duration: string;
   views: string;
-  /** YouTube video ID — if empty, shows a coming-soon state */
+  /** YouTube video ID */
   youtubeId: string;
 }
 
@@ -60,7 +60,6 @@ function VideoModal({
   video: VideoItem;
   onClose: () => void;
 }) {
-  // Close on Escape key
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -69,7 +68,6 @@ function VideoModal({
     return () => window.removeEventListener('keydown', handler);
   }, [onClose]);
 
-  // Prevent body scroll while modal is open
   useEffect(() => {
     document.body.style.overflow = 'hidden';
     return () => {
@@ -264,7 +262,6 @@ export default function VideoHub() {
                     className="relative flex items-center justify-center w-20 h-20 rounded-full bg-gold/90 backdrop-blur-sm heartbeat"
                   >
                     <Play className="w-8 h-8 text-onyx fill-onyx mr-[-3px]" />
-                    {/* Ring */}
                     <div className="absolute inset-0 rounded-full border-2 border-gold/30 animate-ping" />
                   </motion.div>
                 </div>

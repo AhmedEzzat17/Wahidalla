@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useInView, AnimatePresence } from "framer-motion";
+<<<<<<< HEAD
 import { useRef, useState, useCallback } from "react";
 import { X, Quote, ZoomIn, ChevronLeft, ChevronRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -9,6 +10,11 @@ import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+=======
+import { useRef, useState } from "react";
+import { Shield, Truck, Lock, X, Quote, ZoomIn } from "lucide-react";
+import Image from "next/image";
+>>>>>>> 0b933989326c66a497a9dcc48183974d69398934
 
 const testimonials = [
   {
@@ -93,6 +99,7 @@ export default function TrustSignals() {
             </motion.div>
           </div>
 
+<<<<<<< HEAD
           {/* Horizontal Testimonials Slider */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
@@ -159,6 +166,36 @@ export default function TrustSignals() {
                       <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-gold/90 text-onyx text-[10px] font-cairo font-semibold">
                         {t.product}
                       </div>
+=======
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-20">
+            {testimonials.map((t, i) => (
+              <motion.div
+                key={t.name}
+                initial={{ opacity: 0, y: 30 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: 0.4 + i * 0.15, duration: 0.6 }}
+                className="glass rounded-2xl overflow-hidden hover:border-gold/20 transition-all duration-300"
+              >
+                {/* Screenshot Image with Full Display */}
+                <div
+                  className="relative h-64 sm:h-72 cursor-pointer group overflow-hidden bg-black/20"
+                  onClick={() => {
+                    setSelectedImage(t.image);
+                    setSelectedName(t.name);
+                  }}
+                >
+                  <Image
+                    src={t.image}
+                    alt={`صورة من ${t.name}`}
+                    fill
+                    className="object-contain p-2 transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                  {/* Overlay */}
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-full bg-gold/90 flex items-center justify-center">
+                      <ZoomIn className="w-6 h-6 text-onyx" />
+>>>>>>> 0b933989326c66a497a9dcc48183974d69398934
                     </div>
 
                     {/* Text Content */}
@@ -268,11 +305,14 @@ export default function TrustSignals() {
               className="relative max-w-2xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar bg-onyx-medium rounded-lg shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <img
-                src={selectedImage}
-                alt="صورة العميل"
-                className="w-full h-auto object-contain block"
-              />
+              <div className="relative w-full h-[150vh]">
+                <Image
+                  src={selectedImage}
+                  alt="صورة العميل"
+                  fill
+                  className="object-contain"
+                />
+              </div>
             </motion.div>
 
             {/* Hint */}
@@ -315,3 +355,4 @@ export default function TrustSignals() {
     </>
   );
 }
+
