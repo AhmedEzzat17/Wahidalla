@@ -345,7 +345,7 @@ export default function MarqueeProducts() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
           <span className="inline-block px-4 py-2 rounded-full bg-gradient-to-r from-[#D4AF37]/20 to-[#B8860B]/20 border border-[#D4AF37]/50 text-[#D4AF37] text-sm font-cairo tracking-widest mb-4">
@@ -375,7 +375,7 @@ export default function MarqueeProducts() {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
           className="relative"
         >
           {/* Left Arrow */}

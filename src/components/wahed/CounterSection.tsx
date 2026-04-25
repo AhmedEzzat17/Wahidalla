@@ -84,13 +84,13 @@ function StoriesSection({ inView }: { inView: boolean }) {
           className="bg-gradient-to-b from-gold/15 via-white/10 to-white/5 backdrop-blur-2xl border-2 border-gold/40 rounded-3xl p-10 space-y-6 shadow-2xl shadow-gold/20 max-w-4xl mx-auto"
           initial={{ y: -30 }}
           animate={{ y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
         >
           {/* Story Header */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
             className="text-center border-b border-gold/20 pb-6"
           >
             <motion.div
@@ -112,7 +112,7 @@ function StoriesSection({ inView }: { inView: boolean }) {
                 key={`visible-${idx}`}
                 initial={{ opacity: 0, x: -20 }}
                 animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-                transition={{ duration: 0.5, delay: 0.4 + idx * 0.05 }}
+                transition={{ duration: 1.2, delay: 0.5 + idx * 0.4 }}
                 className="text-mist/90 font-cairo text-base leading-relaxed first:indent-0 indent-8 text-right"
               >
                 {paragraph}
@@ -125,7 +125,7 @@ function StoriesSection({ inView }: { inView: boolean }) {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.7 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
               className="space-y-4"
             >
               {/* Dots */}
@@ -134,7 +134,7 @@ function StoriesSection({ inView }: { inView: boolean }) {
                 <motion.p
                   className="text-gold/60 font-cairo text-lg font-semibold"
                   animate={{ scale: [1, 1.1, 1] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
+                  transition={{ duration: 2, repeat: Infinity }}
                 >
                   •••
                 </motion.p>
@@ -153,7 +153,7 @@ function StoriesSection({ inView }: { inView: boolean }) {
                     className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-0 group-hover:opacity-20"
                     animate={{ x: ["−100%", "100%"] }}
                     transition={{
-                      duration: 1.5,
+                      duration: 2,
                       repeat: Infinity,
                       repeatDelay: 1,
                     }}
@@ -174,7 +174,7 @@ function StoriesSection({ inView }: { inView: boolean }) {
                 : { opacity: 0, height: 0 }
             }
             transition={{
-              duration: 0.6,
+              duration: 0.8,
               type: "spring",
               stiffness: 80,
               damping: 15,
@@ -188,7 +188,7 @@ function StoriesSection({ inView }: { inView: boolean }) {
                 animate={
                   expanded ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }
                 }
-                transition={{ duration: 0.5, delay: 0.2 + idx * 0.05 }}
+                transition={{ duration: 1, delay: 0.2 + idx * 0.3 }}
                 className="text-mist/90 font-cairo text-base leading-relaxed first:indent-0 indent-8 text-right"
               >
                 {paragraph}
@@ -200,7 +200,7 @@ function StoriesSection({ inView }: { inView: boolean }) {
               className="flex justify-center pt-4"
               initial={{ opacity: 0 }}
               animate={expanded ? { opacity: 1 } : { opacity: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
             >
               <motion.button
                 onClick={() => setExpanded(false)}
@@ -248,12 +248,12 @@ export default function CounterSection() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 1, ease: "easeInOut" }}
+          transition={{ duration: 0.8, ease: "easeInOut" }}
         >
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1.2, ease: "easeInOut" }}
+            transition={{ duration: 0.8, ease: "easeInOut" }}
             className="text-center mb-16 sm:mb-20"
           ></motion.div>
         </motion.div>

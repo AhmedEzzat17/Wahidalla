@@ -7,11 +7,13 @@ import Image from "next/image";
 import { useCart } from "@/context/CartContext";
 import SearchOverlay from "./SearchOverlay";
 import LoginModal from "./LoginModal";
+import Link from "next/link";
+import { useAuth } from "@/hooks/useAuth";
 
 const navLinks = [
   { label: "الرئيسية", href: "/#hero" },
-  { label: "فلسفتنا", href: "/#philosophy" },
-  { label: "جواهر الحرفة", href: "/#products" },
+  { label: "رسالتنا", href: "/#philosophy" },
+  { label: "تشكيلات فريدة", href: "/#products" },
   { label: "المعرض", href: "/#videos" },
   { label: "آراء العملاء", href: "/#testimonials" },
 ];
@@ -21,17 +23,21 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
+  const { user } = useAuth();
+  const [mounted, setMounted] = useState(false);
   const { totalItems, openCart } = useCart();
   const pathname = require("next/navigation").usePathname();
 
   useEffect(() => {
+    setMounted(true);
     const onScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (pathname?.startsWith("/admin")) return null;
+  const isLoggedIn = mounted ? !!user : false;
 
+  if (pathname?.startsWith("/admin")) return null;
 
   return (
     <>
@@ -39,13 +45,17 @@ export default function Navbar() {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "glass-strong shadow-lg shadow-black/30" : "bg-transparent"
-          }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          scrolled ? "glass-strong shadow-lg shadow-black/30" : "bg-transparent"
+        }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-20">
             {/* Logo */}
-            <a href="/#hero" className="flex items-center gap-2 group relative h-16 sm:h-20 w-32 sm:w-40">
+            <a
+              href="/#hero"
+              className="flex items-center gap-2 group relative h-16 sm:h-20 w-32 sm:w-40"
+            >
               <Image
                 src="/images/logo.png"
                 alt="وحد الله"
@@ -54,7 +64,6 @@ export default function Navbar() {
                 priority
               />
             </a>
-
 
             {/* Desktop Nav */}
             <div className="hidden md:flex items-center gap-1">
@@ -82,14 +91,27 @@ export default function Navbar() {
               </button>
 
               {/* User Icon */}
-              <button
-                onClick={() => setLoginOpen(true)}
-                className="hidden sm:flex items-center gap-2 px-3 py-2 text-pearl-muted hover:text-gold transition-all duration-300 group"
-                aria-label="تسجيل الدخول"
-              >
-                <User className="w-5 h-5 transition-transform group-hover:scale-110" />
-                <span className="text-sm font-cairo font-medium">تسجيل دخول</span>
-              </button>
+              {isLoggedIn ? (
+                <Link
+                  href="/profile"
+                  className="hidden sm:flex items-center gap-2 px-3 py-2 text-pearl-muted hover:text-gold transition-all duration-300 group"
+                  aria-label="حسابي"
+                >
+                  <User className="w-5 h-5 transition-transform group-hover:scale-110" />
+                  <span className="text-sm font-cairo font-medium">حسابي</span>
+                </Link>
+              ) : (
+                <button
+                  onClick={() => setLoginOpen(true)}
+                  className="hidden sm:flex items-center gap-2 px-3 py-2 text-pearl-muted hover:text-gold transition-all duration-300 group"
+                  aria-label="تسجيل الدخول"
+                >
+                  <User className="w-5 h-5 transition-transform group-hover:scale-110" />
+                  <span className="text-sm font-cairo font-medium">
+                    تسجيل دخول
+                  </span>
+                </button>
+              )}
 
               {/* Cart Button */}
               <button
@@ -164,7 +186,10 @@ export default function Navbar() {
               <div className="flex flex-col gap-2 flex-1">
                 {/* Mobile Search Input Prompt */}
                 <button
-                  onClick={() => { setMobileOpen(false); setSearchOpen(true); }}
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setSearchOpen(true);
+                  }}
                   className="flex items-center gap-3 w-full p-4 rounded-2xl bg-white/5 border border-white/10 text-pearl/50 font-cairo text-sm mb-6"
                 >
                   <Search className="w-4 h-4" />
@@ -185,17 +210,28 @@ export default function Navbar() {
                   </motion.a>
                 ))}
 
-                {/* Mobile Login Link */}
-                <motion.button
-                  onClick={() => { setMobileOpen(false); setLoginOpen(true); }}
-                  initial={{ opacity: 0, x: 40 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.4, duration: 0.4 }}
-                  className="text-xl font-cairo font-semibold text-gold py-5 flex items-center gap-3"
-                >
-                  <User className="w-5 h-5" />
-                  حسابي
-                </motion.button>
+                {/* Mobile Login / Profile Link */}
+                {isLoggedIn ? (
+                  <Link
+                    href="/profile"
+                    onClick={() => setMobileOpen(false)}
+                    className="text-xl font-cairo font-semibold text-gold py-5 flex items-center gap-3 border-b border-gold/10"
+                  >
+                    <User className="w-5 h-5" />
+                    حسابي
+                  </Link>
+                ) : (
+                  <button
+                    onClick={() => {
+                      setMobileOpen(false);
+                      setLoginOpen(true);
+                    }}
+                    className="text-xl font-cairo font-semibold text-gold py-5 flex items-center gap-3 border-b border-gold/10 text-right"
+                  >
+                    <User className="w-5 h-5" />
+                    تسجيل دخول
+                  </button>
+                )}
               </div>
 
               <motion.a

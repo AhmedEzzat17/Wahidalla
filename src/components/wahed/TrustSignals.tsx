@@ -1,20 +1,15 @@
 "use client";
 
 import { motion, useInView, AnimatePresence } from "framer-motion";
-<<<<<<< HEAD
 import { useRef, useState, useCallback } from "react";
-import { X, Quote, ZoomIn, ChevronLeft, ChevronRight } from "lucide-react";
+import { Shield, Truck, Lock, X, Quote, ZoomIn, ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay, Pagination } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-=======
-import { useRef, useState } from "react";
-import { Shield, Truck, Lock, X, Quote, ZoomIn } from "lucide-react";
-import Image from "next/image";
->>>>>>> 0b933989326c66a497a9dcc48183974d69398934
 
 const testimonials = [
   {
@@ -86,7 +81,7 @@ export default function TrustSignals() {
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.3 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
               className="text-center mb-12"
             >
               <span className="text-gold text-sm font-cairo tracking-widest mb-4 block">
@@ -99,12 +94,11 @@ export default function TrustSignals() {
             </motion.div>
           </div>
 
-<<<<<<< HEAD
           {/* Horizontal Testimonials Slider */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.5 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
             className="relative px-10 sm:px-12"
           >
             <Swiper
@@ -115,7 +109,7 @@ export default function TrustSignals() {
               loop={true}
               grabCursor={true}
               autoplay={{
-                delay: 4500,
+                delay: 3500,
                 disableOnInteraction: false,
                 pauseOnMouseEnter: true,
               }}
@@ -141,7 +135,7 @@ export default function TrustSignals() {
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={inView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ delay: 0.5 + i * 0.1, duration: 0.6 }}
+                    transition={{ delay: 0.2 + i * 0.1, duration: 0.8 }}
                     className="glass rounded-2xl overflow-hidden hover:border-gold/30 transition-all duration-300 h-full flex flex-col"
                   >
                     {/* Screenshot Image */}
@@ -166,36 +160,6 @@ export default function TrustSignals() {
                       <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-gold/90 text-onyx text-[10px] font-cairo font-semibold">
                         {t.product}
                       </div>
-=======
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-20">
-            {testimonials.map((t, i) => (
-              <motion.div
-                key={t.name}
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.4 + i * 0.15, duration: 0.6 }}
-                className="glass rounded-2xl overflow-hidden hover:border-gold/20 transition-all duration-300"
-              >
-                {/* Screenshot Image with Full Display */}
-                <div
-                  className="relative h-64 sm:h-72 cursor-pointer group overflow-hidden bg-black/20"
-                  onClick={() => {
-                    setSelectedImage(t.image);
-                    setSelectedName(t.name);
-                  }}
-                >
-                  <Image
-                    src={t.image}
-                    alt={`صورة من ${t.name}`}
-                    fill
-                    className="object-contain p-2 transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-                  {/* Overlay */}
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <div className="w-12 h-12 rounded-full bg-gold/90 flex items-center justify-center">
-                      <ZoomIn className="w-6 h-6 text-onyx" />
->>>>>>> 0b933989326c66a497a9dcc48183974d69398934
                     </div>
 
                     {/* Text Content */}
@@ -273,7 +237,7 @@ export default function TrustSignals() {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.8 }}
-              transition={{ delay: 0.1 }}
+              transition={{ delay: 0.5 }}
               className="absolute top-6 right-6 w-12 h-12 rounded-full bg-gold/90 hover:bg-gold flex items-center justify-center z-50 cursor-pointer transition-colors"
               onClick={(e) => {
                 e.stopPropagation();
@@ -288,7 +252,7 @@ export default function TrustSignals() {
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              transition={{ delay: 0.1 }}
+              transition={{ delay: 0.5 }}
               className="absolute top-6 left-6 px-4 py-2 rounded-full bg-gold/20 border border-gold/30"
             >
               <span className="text-gold font-cairo font-semibold">

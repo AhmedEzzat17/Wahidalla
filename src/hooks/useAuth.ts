@@ -1,14 +1,14 @@
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
-import { User, LoginCredentials, RegisterData } from '@/types/auth';
-import { AuthService } from '@/services/auth.service';
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+import { User, LoginCredentials, RegisterData } from "@/types/auth";
+import { AuthService } from "@/services/auth.service";
 
 interface AuthState {
   user: User | null;
   token: string | null;
   isLoading: boolean;
   error: string | null;
-  
+
   // Actions
   login: (credentials: LoginCredentials) => Promise<void>;
   register: (data: RegisterData) => Promise<void>;
@@ -62,8 +62,8 @@ export const useAuth = create<AuthState>()(
       clearError: () => set({ error: null }),
     }),
     {
-      name: 'wahed-auth-storage', // unique name for localStorage
+      name: "wahed-auth-storage", // unique name for localStorage
       partialize: (state) => ({ user: state.user, token: state.token }), // only save user and token
-    }
-  )
+    },
+  ),
 );
